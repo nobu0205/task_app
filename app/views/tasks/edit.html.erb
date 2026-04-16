@@ -18,7 +18,7 @@
 
 <div>
   <%= f.label :status, "ステータス" %><br>
-  <%= f.select :status, [["未完了", 0], ["完了", 1]] %>
+  <%= f.select :status, Task.statuses.keys.map {|k|[k, k]} %>
 </div>
 
 <div>

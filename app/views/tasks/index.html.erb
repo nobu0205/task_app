@@ -5,7 +5,12 @@
 <ul>
   <% @tasks.each do |task| %>
     <li>
-      <%= task.title %>
+      <% if task.complete? %>
+        ✅ <%= task.title %>
+      <% else %>
+        ⏳ <%= task.title %>
+      <% end %>
+
       <%= link_to "編集", edit_task_path(task) %>
       <%= link_to "削除", task_path(task), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
     </li>
